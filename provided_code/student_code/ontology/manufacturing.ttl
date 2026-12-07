@@ -21,7 +21,7 @@
 # entailed from each machine's type and your OWL axioms.
 
 # Classes 
-:Machine a owl:Class;
+:Machine a owl:Class.
 :DrillingMachine a owl:Class;
     rdfs:subClassOf :Machine,
     [a owl:Restriction;
@@ -63,7 +63,7 @@
 :hasMachine a owl:ObjectProperty;
     rdfs:domain :Workstation;
     rdfs:range :Machine;
-    owl:inverseOf :belongToWorkstation. 
+    owl:inverseOf :belongsToWorkstation. 
 
 :belongsToWorkstation a owl:ObjectProperty;
     rdfs:domain :Machine;
@@ -88,7 +88,7 @@
 :hasNextOperation a owl:ObjectProperty;
     rdfs:domain :ProductionJob;
     rdfs:range :Operation;
-    owl:FunctionalProperty.
+    a owl:FunctionalProperty.
 
 :hasCompletedOperation a owl:ObjectProperty;
     rdfs:domain :ProductionJob;
@@ -97,7 +97,7 @@
 :assignedToMachine a owl:ObjectProperty;
     rdfs:domain :ProductionJob;
     rdfs:range :Machine;
-    owl:FunctionalProperty.
+    a owl:FunctionalProperty.
 
 :observedMachine a owl:ObjectProperty;
     rdfs:domain :Observation;
@@ -111,21 +111,21 @@
 :machineState a owl:DataProperty;
     rdfs:domain :Machine;
     rdfs:range xsd:string;
-    owl:FunctionalProperty.
+    a owl:FunctionalProperty.
 
 :jobState a owl:DataProperty;
     rdfs:domain :ProductionJob;
     rdfs:range xsd:string;
-    owl:FunctionalProperty.
+    a owl:FunctionalProperty.
     
 :simulatorId a owl:DataProperty;
     rdfs:range xsd:string;
-    owl:FunctionalProperty.
+    a owl:FunctionalProperty.
 
 :remainingProcessingTime a owl:DataProperty;
     rdfs:domain :Machine;
     rdfs:range xsd:string;
-    owl:FunctionalProperty.
+    a owl:FunctionalProperty.
 
 :observedValue a owl:DataProperty;
     rdfs:domain :Observation;
@@ -146,9 +146,9 @@
 :Inspection a :Operation.
 
 # production types
-:ProductA a :ProductionType.
-:ProductB a :ProductionType.
-:ProductC a :ProductionType.
+:ProductA a :ProductType.
+:ProductB a :ProductType.
+:ProductC a :ProductType.
 
 # workstations
 :WS1 a :Workstation.
@@ -156,6 +156,7 @@
 :WS3 a :Workstation.
 
 # machines, their types, sensor and id
+
 :M1 a :DrillingMachine;
     :belongsToWorkstation :WS1;
     :hasSensor :Sensor1;
@@ -177,6 +178,11 @@
     :simulatorId "M4".
 
 :M5 a :AssemblyMachine;
+    :belongsToWorkstation :WS3;
+    :hasSensor :Sensor5;
+    :simulatorId "M5".
+
+:M6 a :InspectionMachine;
     :belongsToWorkstation :WS3;
     :hasSensor :Sensor6;
     :simulatorId "M6".
