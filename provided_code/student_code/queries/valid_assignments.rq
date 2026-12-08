@@ -1,0 +1,17 @@
+PREFIX : <https://example.org/krr-manufacturing#>
+
+
+# checks which job assignments are valid
+# a job must be waiting and a machine must be idle
+# answers question Which job machine assignments are valid?
+SELECT ?job ?machine ?operation
+WHERE {
+  ?job a :ProductionJob ;
+            :jobState "Waiting" ;
+            :hasNextOperation ?operation .
+
+  ?machine a :Machine ;
+           :machineState "Idle" ;
+           :canPerformOperation ?operation .
+}
+ORDER BY ?job ?machine

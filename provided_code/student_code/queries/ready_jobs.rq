@@ -1,0 +1,12 @@
+PREFIX : <https://example.org/krr-manufacturing#>
+
+
+# checks which jobs are ready for processing
+# answers question Which production jobs are ready for processing?
+SELECT ?job
+WHERE {
+  ?job a :ProductionJob ;
+           :jobState "Waiting"  ;
+           :hasNextOperation ?operation .
+}
+ORDER BY ?job

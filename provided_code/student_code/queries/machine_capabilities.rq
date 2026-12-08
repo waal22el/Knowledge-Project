@@ -1,0 +1,11 @@
+PREFIX : <https://example.org/krr-manufacturing#>
+
+
+# checks which machines can perform which operation
+# answers question Which operations can each machine perform?
+SELECT ?machine ?operation
+WHERE {
+  ?machine a :Machine ;
+           :canPerformOperation ?operation .
+}
+ORDER BY ?machine

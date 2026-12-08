@@ -1,0 +1,11 @@
+PREFIX : <https://example.org/krr-manufacturing#>
+
+
+# retrives the next operation for every production job
+# answers question Which operation does a production job need to perform next?
+SELECT ?job ?operation
+WHERE {
+  ?job a :ProductionJob ;
+           :hasNextOperation ?operation .
+}
+ORDER BY ?job

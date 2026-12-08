@@ -1,0 +1,14 @@
+PREFIX : <https://example.org/krr-manufacturing#>
+
+
+# checks which machines that are suitable to perform the next operation
+# answers question Which machines are suitable for a particular production job?
+SELECT ?job ?operation ?machine
+WHERE {
+  ?job a :ProductionJob ;
+           :hasNextOperation ?operation .
+
+  ?machine a :Machine ;
+            :canPerformOperation ?operation .
+}
+ORDER BY ?job ?machine
