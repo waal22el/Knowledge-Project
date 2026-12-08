@@ -156,7 +156,6 @@
 :WS3 a :Workstation.
 
 # machines, their types, sensor and id
-
 :M1 a :DrillingMachine;
     :belongsToWorkstation :WS1;
     :hasSensor :Sensor1;
