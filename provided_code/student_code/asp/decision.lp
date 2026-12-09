@@ -1,4 +1,4 @@
-% TODO Task 6: implement production-job assignment.
+
 
 
 % checks which machines are available
@@ -36,14 +36,14 @@ suitable(J,M) :- ready_job(J), next_operation(J,O), available(M), capable(M,O).
 #maximize { 1,J,M : assign(J,M) }.
 
 
-# available machine 
+% available machine 
 #show available/1.
 
-# ready production jobs
+% ready production jobs
 #show ready_job/1.
 
-# suitable job machine pairs
+% suitable job machine pairs
 #show suitable/2.
 
-# final assignments 
+% final assignments 
 #show assign/2.
