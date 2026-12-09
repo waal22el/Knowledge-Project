@@ -30,6 +30,16 @@ def run(scenario: Path, max_ticks: int = 60) -> dict:
         # Update the RDF digital twin
         twin.update(snapshot, observations)
 
+
+        # Run SPARQL competency queries
+        for query_path in sorted((STUDENT_CODE / "queries").glob("*.rq")):
+            query = query_path.read_text(encoding="utf-8")
+            query_results = twin.graph.query(query)
+
+            print(f"\n{query_path.stem}:")
+            for row in query_results:
+                print(row)
+
         # Translate RDF graph into ASP facts
         asp_facts = twin.to_asp()
         
@@ -43,7 +53,7 @@ def run(scenario: Path, max_ticks: int = 60) -> dict:
         if simulator.is_complete():
             break
    
-    # TODO Task 7: implement the loop.
+  
     # 1. Read simulator.snapshot() and observations.
     # 2. Update and reason over the RDF digital twin.
     # 3. Run your SPARQL competency queries for evaluation/demonstration.
